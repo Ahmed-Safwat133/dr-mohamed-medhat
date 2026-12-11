@@ -15,7 +15,7 @@ There is no build step: what is in this repository is exactly what visitors get.
 | `script.js` | Animations, language switch, dark mode, reels player, the English text (`EN` dictionary) |
 | `assets/images/` | Doctor photos (AVIF / WebP / JPG in 3 sizes) and the social-share image |
 | `assets/icons/favicon.svg` | Browser tab icon |
-| `.github/workflows/deploy.yml` | Publishes the site to GitHub Pages on every push to `main` |
+| `.vercelignore` | Working files Vercel should not publish |
 | `BUILD-PLAN.md` | Design plan, research notes and the list of verified facts |
 | `start-local.bat` | Opens the site locally on Windows (double-click) |
 
@@ -44,6 +44,7 @@ YouTube videos only play when the page is served from a web address, not opened 
 
 ## Publish an update
 
-Commit and push to `main`. The **Deploy to GitHub Pages** workflow (Actions tab) publishes the
-site in about a minute. Small edits can also be made directly on github.com
-(open a file → pencil icon → *Commit changes*), which triggers the same deployment.
+The site is hosted on **Vercel**, connected to this GitHub repository. Every push to `main`
+is published automatically within about a minute, at the same address, so the link you share
+never changes. Small edits can also be made directly on github.com
+(open a file, click the pencil icon, then *Commit changes*), which triggers the same deployment.
