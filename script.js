@@ -164,7 +164,7 @@
     toggle.textContent = lang === 'en' ? 'ع' : 'EN';
     toggle.setAttribute('aria-label', lang === 'en' ? 'التبديل إلى العربية' : 'Switch to English');
     syncThemeLabel();
-    $$('.section-num, .index-item__num, .step__n').forEach(el => {
+    $$('.index-item__num, .step__n').forEach(el => {
       if (!el.dataset.ar) el.dataset.ar = el.textContent;
       el.textContent = lang === 'en' ? toLatin(el.dataset.ar) : el.dataset.ar;
     });

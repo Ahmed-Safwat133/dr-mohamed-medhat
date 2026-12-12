@@ -3,7 +3,7 @@
 A bilingual (Arabic RTL by default, English LTR) personal website for Dr. Mohamed Medhat,
 Lecturer of Cardiovascular Medicine & Intervention at Beni Suef University Hospital.
 
-Static site: plain HTML, CSS and JavaScript. GSAP, ScrollTrigger and Lenis load from a CDN.
+Static site: plain HTML, CSS and JavaScript. GSAP, ScrollTrigger and Lenis are bundled in `assets/vendor/`.
 There is no build step: what is in this repository is exactly what visitors get.
 
 ## Project files
@@ -15,6 +15,7 @@ There is no build step: what is in this repository is exactly what visitors get.
 | `script.js` | Animations, language switch, dark mode, reels player, the English text (`EN` dictionary) |
 | `assets/images/` | Doctor photos (AVIF / WebP / JPG in 3 sizes) and the social-share image |
 | `assets/icons/favicon.svg` | Browser tab icon |
+| `assets/vendor/` | Local copies of GSAP 3.15.1, ScrollTrigger and Lenis 1.3.30 (no CDN dependency) |
 | `.vercelignore` | Working files Vercel should not publish |
 | `BUILD-PLAN.md` | Design plan, research notes and the list of verified facts |
 | `start-local.bat` | Opens the site locally on Windows (double-click) |
