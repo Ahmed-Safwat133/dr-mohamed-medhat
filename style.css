@@ -153,7 +153,9 @@ html[lang="en"] .eyebrow { text-transform: uppercase; letter-spacing: .14em; fon
   transition: background-color .5s var(--ease), color .5s var(--ease), transform .6s var(--ease);
 }
 .section--dark .section-num { color: var(--rose); background: rgba(255, 138, 154, .1); box-shadow: inset 0 0 0 1px rgba(255, 138, 154, .35); }
-.section-head:hover .section-num { background: var(--crimson); color: #fff; transform: rotate(-8deg) scale(1.08); }
+.section-head { perspective: 400px; }
+.section-num { transition: background-color .5s var(--ease), color .5s var(--ease), transform .9s var(--ease); transform-style: preserve-3d; }
+.section-head:hover .section-num { background: var(--crimson); color: #fff; transform: rotateY(360deg) scale(1.08); }
 .section-head:hover .section-num .icon { animation: beat 1.1s ease-in-out infinite; }
 
 /* Words produced by the splitter (script.js) */
@@ -858,3 +860,70 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before { transition: back
 /* GSAP is animating this element: CSS transitions would fight it */
 .is-anim { transition: none !important; }
 
+
+
+/* ==========================================================================
+   21. 3D layer
+   WebGL scenes come from assets/js/heart3d.min.js (source: src/heart3d.js);
+   the rest is CSS 3D driven by script.js (tilt, glare, flips).
+   ========================================================================== */
+.hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+html.has-3d-hero .hero__heart { display: none; }
+.expertise__canvas {
+  position: absolute; inset-block: 0; inset-inline-end: -4vw; width: min(64vw, 900px); height: 100%;
+  z-index: 0; pointer-events: none; opacity: .95;
+}
+html.has-3d-expertise .expertise__bg-heart { display: none; }
+.expertise > .container { position: relative; z-index: 1; }
+
+/* Word flip: headline words rise and rotate up out of the page */
+.w { perspective: 700px; }
+.w > span { transform-origin: 50% 100%; backface-visibility: hidden; }
+
+/* Tilt + moving glare (cards, portrait, map). JS writes --gx / --gy */
+[data-tilt] { transform-style: preserve-3d; will-change: transform; }
+.tilt-glare {
+  position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%);
+  mix-blend-mode: soft-light; opacity: 0; transition: opacity .5s var(--ease);
+}
+[data-tilt]:hover .tilt-glare { opacity: 1; }
+.hero__portrait[data-tilt] .hero__badge { translate: 0 0 70px; }
+.hero__portrait[data-tilt] .monitor { translate: 0 0 110px; }
+.hero__portrait[data-tilt] .hero__ring { translate: 0 0 -40px; }
+.about__media[data-tilt] .about__sticker { translate: 0 0 90px; }
+.reel-card { transform-style: preserve-3d; }
+
+/* Footer signature: extruded 3D letters */
+.footer__giant { perspective: 900px; }
+.footer__giant span {
+  transform-origin: 50% 100%;
+  text-shadow:
+    1px 1px 0 rgba(224, 40, 63, .30), 2px 2px 0 rgba(224, 40, 63, .26), 3px 3px 0 rgba(224, 40, 63, .22),
+    4px 4px 0 rgba(224, 40, 63, .18), 5px 5px 0 rgba(224, 40, 63, .14), 6px 6px 0 rgba(224, 40, 63, .10),
+    7px 7px 0 rgba(224, 40, 63, .07), 8px 8px 0 rgba(224, 40, 63, .05), 0 30px 60px rgba(0, 0, 0, .35);
+}
+html[dir="rtl"] .footer__giant span {
+  text-shadow:
+    -1px 1px 0 rgba(224, 40, 63, .30), -2px 2px 0 rgba(224, 40, 63, .26), -3px 3px 0 rgba(224, 40, 63, .22),
+    -4px 4px 0 rgba(224, 40, 63, .18), -5px 5px 0 rgba(224, 40, 63, .14), -6px 6px 0 rgba(224, 40, 63, .10),
+    -7px 7px 0 rgba(224, 40, 63, .07), -8px 8px 0 rgba(224, 40, 63, .05), 0 30px 60px rgba(0, 0, 0, .35);
+}
+
+@media (max-width: 767px) {
+  .expertise__canvas { width: 100%; inset-inline-end: 0; opacity: .5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt-glare { display: none; }
+}
+/* GSAP drives transforms on 3D elements; CSS must not ease them as well */
+[data-flip], [data-tilt] { transition-property: background-color, color, box-shadow, opacity !important; }
+
+
+/* 3D heart floating at the portrait's outer-bottom corner (canvas made by heart3d.js) */
+.hero__heart3d {
+  position: absolute; z-index: 3; pointer-events: none;
+  width: 62%; aspect-ratio: 1; inset-inline-start: -30%; inset-block-start: -12%;
+  translate: 0 0 120px; filter: drop-shadow(0 30px 40px rgba(20, 0, 6, .45));
+}
+@media (max-width: 900px) { .hero__heart3d { width: 50%; inset-inline-start: -20%; inset-block-start: -10%; } }

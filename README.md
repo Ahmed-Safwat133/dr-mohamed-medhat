@@ -15,6 +15,8 @@ There is no build step: what is in this repository is exactly what visitors get.
 | `script.js` | Animations, language switch, dark mode, reels player, the English text (`EN` dictionary) |
 | `assets/images/` | Doctor photos (AVIF / WebP / JPG in 3 sizes) and the social-share image |
 | `assets/icons/favicon.svg` | Browser tab icon |
+| `assets/js/heart3d.min.js` | The 3D scenes (built file: do not edit by hand) |
+| `src/heart3d.js` | Source of the 3D scenes (Three.js 0.187) |
 | `assets/vendor/` | Local copies of GSAP 3.15.1, ScrollTrigger and Lenis 1.3.30 (no CDN dependency) |
 | `.vercelignore` | Working files Vercel should not publish |
 | `BUILD-PLAN.md` | Design plan, research notes and the list of verified facts |
@@ -35,6 +37,20 @@ There is no build step: what is in this repository is exactly what visitors get.
 - **Photos:** replace the files in `assets/images/doctor/` keeping the same names and sizes.
 
 Only publish facts the doctor has confirmed (see `BUILD-PLAN.md`).
+
+## 3D scenes
+
+The beating 3D heart, the red blood cells in the hero and the particle heart in Expertise are
+written in `src/heart3d.js` and bundled with Three.js into `assets/js/heart3d.min.js`.
+After editing the source, rebuild once (needs Node.js):
+
+```
+npm install --no-save three@0.187.0 esbuild
+npx esbuild src/heart3d.js --bundle --minify --format=esm --target=es2020 --outfile=assets/js/heart3d.min.js
+```
+
+Without WebGL, or with *reduce motion* turned on, the site skips the 3D layer and shows the flat
+SVG hearts instead. Card tilts, flips and the 3D headline reveal live in `script.js`.
 
 ## Run it locally
 

@@ -214,7 +214,7 @@
           </div>
         </div>
 
-        <figure class="hero__portrait" data-cursor="view">
+        <figure class="hero__portrait" data-cursor="view" data-tilt="8">
           <!-- Large outlined heart behind the portrait: draws in, then beats -->
           <svg class="hero__heart" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
           <span class="hero__ring" aria-hidden="true"></span>
@@ -278,7 +278,7 @@
         </div>
 
         <div class="about__grid">
-          <figure class="about__media" data-cursor="view">
+          <figure class="about__media" data-cursor="view" data-tilt="7">
             <div class="img-reveal">
               <picture>
                 <source type="image/avif" srcset="assets/images/doctor/about-640.avif 640w, assets/images/doctor/about-960.avif 960w, assets/images/doctor/about-1280.avif 1280w" sizes="(max-width: 767px) 90vw, 38vw">
@@ -375,32 +375,32 @@
         <h2 class="display" id="symptoms-title" data-split-scroll data-i18n="syTitle">متى تحتاج إلى طبيب القلب؟</h2>
 
         <ul class="symptom-grid">
-          <li class="symptom" data-reveal data-cursor="link">
+          <li class="symptom" data-flip data-tilt="10" data-cursor="link">
             <span class="symptom__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chest"/></svg></span>
             <h3 data-i18n="sy1">ألم أو ضغط في الصدر</h3>
             <p data-i18n="sy1d">خاصةً إذا ظهر مع المجهود أو امتد إلى الذراع أو الفك.</p>
           </li>
-          <li class="symptom" data-reveal data-cursor="link">
+          <li class="symptom" data-flip data-tilt="10" data-cursor="link">
             <span class="symptom__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-breath"/></svg></span>
             <h3 data-i18n="sy2">ضيق في التنفس</h3>
             <p data-i18n="sy2d">عند صعود السلم أو المشي، أو عند الاستلقاء ليلًا.</p>
           </li>
-          <li class="symptom" data-reveal data-cursor="link">
+          <li class="symptom" data-flip data-tilt="10" data-cursor="link">
             <span class="symptom__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rhythm"/></svg></span>
             <h3 data-i18n="sy3">خفقان واضطراب في النبض</h3>
             <p data-i18n="sy3d">إحساس بضربات سريعة أو غير منتظمة أو متقطعة.</p>
           </li>
-          <li class="symptom" data-reveal data-cursor="link">
+          <li class="symptom" data-flip data-tilt="10" data-cursor="link">
             <span class="symptom__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gauge"/></svg></span>
             <h3 data-i18n="sy4">ارتفاع ضغط الدم</h3>
             <p data-i18n="sy4d">قراءات مرتفعة متكررة، حتى لو لم تشعر بأي أعراض.</p>
           </li>
-          <li class="symptom" data-reveal data-cursor="link">
+          <li class="symptom" data-flip data-tilt="10" data-cursor="link">
             <span class="symptom__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drop"/></svg></span>
             <h3 data-i18n="sy5">ارتفاع الكوليسترول أو السكر</h3>
             <p data-i18n="sy5d">من أهم عوامل الخطر التي تُرهق القلب والشرايين بصمت.</p>
           </li>
-          <li class="symptom" data-reveal data-cursor="link">
+          <li class="symptom" data-flip data-tilt="10" data-cursor="link">
             <span class="symptom__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dizzy"/></svg></span>
             <h3 data-i18n="sy6">دوخة أو إغماء</h3>
             <p data-i18n="sy6d">خاصةً إذا تكررت أو صاحبها خفقان أو ألم في الصدر.</p>
@@ -428,13 +428,13 @@
             <path d="M0 40 H420 L440 40 L452 14 L466 66 L480 6 L494 40 L512 40 H1000" />
           </svg>
           <!-- Two verified milestones; dates intentionally omitted until confirmed -->
-          <article class="milestone" data-reveal>
+          <article class="milestone" data-flip data-tilt="8">
             <span class="milestone__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-uni"/></svg></span>
             <span class="milestone__tag" data-i18n="jr1tag">التعليم</span>
             <h3 class="milestone__title" data-i18n="jr1t">جامعة بني سويف</h3>
             <p data-i18n="jr1d">درس الطب في جامعة بني سويف.</p>
           </article>
-          <article class="milestone" data-reveal>
+          <article class="milestone" data-flip data-tilt="8">
             <span class="milestone__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart-pulse"/></svg></span>
             <span class="milestone__tag" data-i18n="jr2tag">حاليًا</span>
             <h3 class="milestone__title" data-i18n="jr2t">مدرس أمراض القلب والقسطرة</h3>
@@ -540,19 +540,19 @@
 
         <!-- Placeholders: clearly labelled "coming soon", not attributed content -->
         <div class="articles">
-          <article class="article" data-reveal>
+          <article class="article" data-flip data-tilt="6">
             <span class="article__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chest"/></svg></span>
             <span class="soon" data-i18n="soon">قريبًا</span>
             <h3 data-i18n="in1">علامات الذبحة الصدرية التي يجب أن تعرفها</h3>
             <p data-i18n="in1d">متى يستدعي ألم الصدر التوجه إلى الطوارئ فورًا؟</p>
           </article>
-          <article class="article" data-reveal>
+          <article class="article" data-flip data-tilt="6">
             <span class="article__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drop"/></svg></span>
             <span class="soon" data-i18n="soon">قريبًا</span>
             <h3 data-i18n="in2">أدوية الكوليسترول: بين المخاوف والحقائق</h3>
             <p data-i18n="in2d">أكثر الأسئلة شيوعًا عن الكبد والعضلات، بإجابات واضحة.</p>
           </article>
-          <article class="article" data-reveal>
+          <article class="article" data-flip data-tilt="6">
             <span class="article__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gauge"/></svg></span>
             <span class="soon" data-i18n="soon">قريبًا</span>
             <h3 data-i18n="in3">ضغط الدم: يُقاس ولا يُخمَّن</h3>
@@ -572,22 +572,22 @@
         <h2 class="display" id="trust-title" data-split-scroll data-i18n="trTitle">أربع خطوات واضحة، من الحجز إلى المتابعة.</h2>
 
         <ol class="steps">
-          <li class="step" data-reveal>
+          <li class="step" data-flip data-tilt="10">
             <span class="step__top"><span class="step__n">١</span><svg class="icon step__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span>
             <h3 data-i18n="st1">احجز موعدك</h3>
             <p data-i18n="st1d">أرسل رسالة عبر واتساب أو اتصل برقم العيادة.</p>
           </li>
-          <li class="step" data-reveal>
+          <li class="step" data-flip data-tilt="10">
             <span class="step__top"><span class="step__n">٢</span><svg class="icon step__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span>
             <h3 data-i18n="st2">أحضر معك</h3>
             <p data-i18n="st2d">أي تحاليل أو رسم قلب أو تقارير سابقة، وأسماء الأدوية التي تتناولها.</p>
           </li>
-          <li class="step" data-reveal>
+          <li class="step" data-flip data-tilt="10">
             <span class="step__top"><span class="step__n">٣</span><svg class="icon step__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-steth"/></svg></span>
             <h3 data-i18n="st3">الكشف</h3>
             <p data-i18n="st3d">الاستماع إلى الأعراض والفحص، ثم شرح الحالة بلغة واضحة.</p>
           </li>
-          <li class="step" data-reveal>
+          <li class="step" data-flip data-tilt="10">
             <span class="step__top"><span class="step__n">٤</span><svg class="icon step__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plan"/></svg></span>
             <h3 data-i18n="st4">الخطة والمتابعة</h3>
             <p data-i18n="st4d">خطة علاج مكتوبة، وموعد للمتابعة.</p>
@@ -627,7 +627,7 @@
           </address>
         </div>
 
-        <div class="visit__map" data-reveal>
+        <div class="visit__map" data-reveal data-tilt="6">
           <!-- Map loads only when the visitor asks for it (privacy + performance) -->
           <button class="map-facade" type="button" data-map data-cursor="view">
             <span class="map-facade__pin" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-heart-fill"/></svg></span>
@@ -686,5 +686,6 @@
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="script.js" defer></script>
+  <script type="module" src="assets/js/heart3d.min.js"></script>
 </body>
 </html>

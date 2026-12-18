@@ -398,6 +398,34 @@
   }
 
   /* ------------------------------------------------------------------
+     7b. 3D tilt + glare — any [data-tilt="maxDegrees"] element follows the
+     pointer in 3D; children positioned with `translate: 0 0 Zpx` in CSS
+     float at different depths.
+     ------------------------------------------------------------------ */
+  function initTilt() {
+    if (!finePointer || reduceMotion || !hasGSAP) return;
+    $$('[data-tilt]').forEach(el => {
+      const max = parseFloat(el.dataset.tilt) || 8;
+      const glare = document.createElement('span');
+      glare.className = 'tilt-glare';
+      glare.setAttribute('aria-hidden', 'true');
+      (el.querySelector('.hero__mask, .img-reveal') || el).appendChild(glare);
+      gsap.set(el, { transformPerspective: 1000 });
+      const rx = gsap.quickTo(el, 'rotationX', { duration: .7, ease: 'power3' });
+      const ry = gsap.quickTo(el, 'rotationY', { duration: .7, ease: 'power3' });
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        ry((px - .5) * max * 2);
+        rx(-(py - .5) * max * 2);
+        glare.style.setProperty('--gx', `${px * 100}%`);
+        glare.style.setProperty('--gy', `${py * 100}%`);
+      });
+      el.addEventListener('pointerleave', () => { rx(0); ry(0); });
+    });
+  }
+
+  /* ------------------------------------------------------------------
      8. Marquee — infinite right→left loop that speeds up with scroll
      ------------------------------------------------------------------ */
   function initMarquee() {
@@ -507,10 +535,10 @@
     // Headlines: word by word from behind a mask
     headings.forEach(el => {
       const words = splitWords(el);
-      gsap.set(words, { yPercent: 120 });
+      gsap.set(words, { yPercent: 110, rotationX: -88, z: -40 });
       ScrollTrigger.create({
         trigger: el, start: 'top 86%', once: true,
-        onEnter: () => gsap.to(words, { yPercent: 0, duration: 1.2, stagger: .06, ease: 'expo.out' })
+        onEnter: () => gsap.to(words, { yPercent: 0, rotationX: 0, z: 0, duration: 1.3, stagger: .06, ease: 'expo.out' })
       });
     });
 
@@ -597,9 +625,26 @@
       scrollTrigger: { trigger: '.visit', start: 'top bottom', end: 'top 30%', scrub: true }
     });
 
-    // Footer giant word rises
-    gsap.fromTo('.footer__giant span', { yPercent: 60, opacity: 0 }, {
-      yPercent: 0, opacity: 1, ease: 'none',
+    // 3D card flips: cards swing up from the floor as their grid enters
+    const flips = $$('[data-flip]');
+    gsap.set(flips, { rotationX: 62, y: 90, z: -120, opacity: 0, transformPerspective: 1100, transformOrigin: '50% 100%' });
+    ScrollTrigger.batch(flips, {
+      start: 'top 92%', once: true,
+      onEnter: batch => gsap.to(batch, {
+        rotationX: 0, y: 0, z: 0, opacity: 1, duration: 1.3, stagger: .12, ease: 'expo.out',
+        onComplete() { this.targets().forEach(t => t.classList.add('is-flipped')); }
+      })
+    });
+
+    // Section icons spin in like coins
+    $$('.section-num').forEach(n => gsap.from(n, {
+      rotationY: -540, scale: .4, duration: 1.6, ease: 'expo.out', transformPerspective: 400,
+      scrollTrigger: { trigger: n, start: 'top 92%', once: true }
+    }));
+
+    // Footer giant word rises and stands up in 3D
+    gsap.fromTo('.footer__giant span', { yPercent: 60, rotationX: 75, opacity: 0 }, {
+      yPercent: 0, rotationX: 0, opacity: 1, ease: 'none',
       scrollTrigger: { trigger: '.footer', start: 'top 85%', end: 'bottom bottom', scrub: true }
     });
 
@@ -728,7 +773,7 @@
       document.body.style.overflow = 'hidden';
       if (hasGSAP && !reduceMotion) {
         gsap.fromTo('.lightbox__backdrop', { opacity: 0 }, { opacity: 1, duration: .5 });
-        gsap.fromTo('.lightbox__frame', { y: 60, scale: .9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .8, ease: 'expo.out' });
+        gsap.fromTo('.lightbox__frame', { y: 60, scale: .85, rotationY: isRTL() ? 35 : -35, rotationX: 12, opacity: 0, transformPerspective: 1400 }, { y: 0, scale: 1, rotationY: 0, rotationX: 0, opacity: 1, duration: 1, ease: 'expo.out' });
         gsap.fromTo('.lightbox__close', { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, duration: .7, delay: .25, ease: 'back.out(2)', clearProps: 'transform' });
       }
       $('.lightbox__close').focus();
@@ -786,6 +831,7 @@
     initTheme();
     initCursor();
     initMagnetic();
+    initTilt();
     initMarquee();
     initIndex();
     initReels();
